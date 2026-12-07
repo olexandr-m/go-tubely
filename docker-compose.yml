@@ -1,0 +1,6 @@
+services:
+  moto:
+    image: motoserver/moto:latest
+    container_name: tubely-moto
+    ports:
+      - "4566:5000"

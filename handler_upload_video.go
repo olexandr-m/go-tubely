@@ -131,8 +131,8 @@ func (cfg *apiConfig) handlerUploadVideo(w http.ResponseWriter, r *http.Request)
 		return
 	}
 
-	url := fmt.Sprintf("http://localhost:4566/%s/%s?mock=amazonaws."+"com", cfg.s3Bucket, key)
-	video.VideoURL = &url
+	videoURL := fmt.Sprintf("%s/%s", cfg.s3CfDistribution, key)
+	video.VideoURL = &videoURL
 
 	err = cfg.db.UpdateVideo(video)
 	if err != nil {
